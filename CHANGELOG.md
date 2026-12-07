@@ -1,3 +1,8 @@
+# v0.5.129 (2026-12-08)
+
+## Fixes
+- **Docker**: clear every reported image CVE by pinning `node:22.23.5-alpine` and hardening the bundled npm — npm 12.2.3 with the fixed `glob`, `minimatch` and `tar` vendored over its tree (tar 8 behind a tar 7 compatibility facade), so `npm install`, `ci`, `pack`, `diff` and the in-app updater keep working. The build now fails if any bundled package drops below its fixed version. Trivy: 0 of 77 findings (28 OS + 49 npm).
+
 # v0.5.128 (2026-12-05)
 
 ## Features
