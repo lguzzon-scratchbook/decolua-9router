@@ -1,0 +1,10 @@
+{
+  "name": "tar",
+  "version": "8.1.4",
+  "description": "tar 8 behind a tar 7 compatible facade for npm's bundled call sites",
+  "main": "index.js",
+  "license": "ISC",
+  "engines": {
+    "node": ">=22"
+  }
+}

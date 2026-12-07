@@ -130,6 +130,16 @@ docker build \
   -t 9router .
 ```
 
+The image replaces the npm CLI bundled with the Node base image. The stock npm pulls in
+vulnerable transitive packages (`tar`, `glob`, `minimatch`, `brace-expansion`, `pacote`,
+`sigstore`, `picomatch`, `postcss-selector-parser`, `ip-address`, `cross-spawn`); the build
+upgrades npm to 12.2.3 and vendors the fixed releases over its `node_modules`, with `tar` 8
+wrapped by the tar 7 compatibility facade in `docker/npm/tar`. The build fails if any bundled
+package drops below its fixed version.
+
+Running `npm install -g npm@<version>` inside a container restores npm's own bundled copies
+and undoes that hardening; normal 9Router updates and `npm install -g <other-package>` keep it.
+
 ## Publish (automatic via CI)
 
 Push a Docker-safe semver git tag `vX.Y.Z` (or a prerelease such as `vX.Y.Z-rc.1`) → GitHub Actions builds `linux/amd64` and `linux/arm64` on native runners, health-checks each platform image, verifies the resulting manifest and `/api/health`, then publishes:
